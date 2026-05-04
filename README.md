@@ -14,6 +14,21 @@ Created by the iRacing community [Blue Flags & Dads](https://blueflagsanddads.co
 
 ---
 
+## Contents
+
+- [How It Works](#how-it-works)
+- [Examples](#examples)
+- [Features](#features)
+- [Requirements](#requirements)
+- [Quick Start](#quick-start)
+- [Recommended Workflow](#recommended-workflow)
+- [Troubleshooting](#troubleshooting)
+- [Models & Costs](#models--costs)
+- [More Technical Details](#more-technical-details)
+- [Support the Project](#support-the-project)
+
+---
+
 ## How It Works
 
 ```
@@ -86,7 +101,17 @@ The app runs as a native desktop window (Flask + pywebview). Fill in the form, c
 
 ## Quick Start
 
-### 1. Clone and launch
+### Option A — Download the EXE (easiest)
+
+1. Go to **Releases**: [github.com/jamesdhooks/livery-ai-studio/releases](https://github.com/jamesdhooks/livery-ai-studio/releases)
+2. Open the **most recent release**
+3. Scroll to **Assets** and download the latest **ZIP** file
+4. Extract it (for example: `C:\Livery-AI-Studio`)
+5. Open the extracted folder and run `Livery AI Studio.exe`
+
+> If Windows SmartScreen appears, click **More info** then **Run anyway**.
+
+### Option B — Clone and build from source
 
 ```bash
 git clone https://github.com/jamesdhooks/livery-ai-studio.git
@@ -136,14 +161,45 @@ AI results vary — plan to spend time refining the output, especially around pa
 
 1. **Pick your car from the dropdown** download the official template either from the link in the application or from [tradingpaints.com/cartemplates](https://www.tradingpaints.com/cartemplates).
 2. **Go to the generate tab** write your prompt and generate a livery, preview it in iRacing.
-r. **Make tweaks** using the "Modify" function in the generate tab, make targeted changes "Move the logo from the roof to the hood", "Change the red highlights to blue".
-3. **Download or copy the livery** use the in-application buttons to copy or download the liveery, then load it into your favourite editor and make refinements until you are happy.
+3. **Make tweaks** using the "Modify" function in the generate tab, make targeted changes "Move the logo from the roof to the hood", "Change the red highlights to blue".
+4. **Download or copy the livery** use the in-application buttons to copy or download the livery, then load it into your favourite editor and make refinements until you are happy.
    - [Adobe Photoshop](https://www.adobe.com/products/photoshop.html) · [GIMP](https://www.gimp.org) (free) · [Photopea](https://www.photopea.com/) (free, browser) · [Affinity Photo](https://affinity.serif.com/en-us/photo/) (one-time purchase)
-4. **Export and upload** the finished TGA to [Trading Paints](https://www.tradingpaints.com/upload).
+5. **Export and upload** the finished TGA to [Trading Paints](https://www.tradingpaints.com/upload).
 
 ---
 
-## Start Script Options
+## Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| App won't start | Use `start.bat`, not `python app.py`. Check terminal output for errors. |
+| API key error | Check Settings. Ensure billing is enabled at [console.cloud.google.com](https://console.cloud.google.com) → Billing. |
+| No image returned | Gemini may be at capacity — wait and retry, or switch models. |
+| Upscale tab shows warning | Run `start.bat --realesrgan` for Real-ESRGAN, `start.bat --seedvr` for SeedVR2. Both require an NVIDIA GPU. |
+| Poor quality | Use a more detailed prompt, a clean wireframe, and the Pro model. |
+| Result doesn't match the wireframe / panels look wrong | The AI has a mind of its own — results are not guaranteed. Try simplifying your prompt (fewer elements, plainer colours), regenerate a few times, or use Modify mode to nudge a promising result. Panel alignment is inherently approximate because Gemini is generating a 2D texture without true 3D awareness. |
+
+---
+
+## Models & Costs
+
+> ⚠️ **Prices may be out of date.** Always verify at [ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing). You can override values in **⚙️ Settings → API Pricing**.
+
+> 💳 **All Gemini API charges are billed directly to your Google account** — including failed or poor-quality generations. Set a [budget alert](https://cloud.google.com/billing/docs/how-to/budgets) to avoid surprises.
+
+| Mode | Resolution | Cost per image |
+|------|-----------|---------------|
+| **Flash 1K** | 1024 px | ~$0.067 |
+| **Flash 2K** | 2048 px | ~$0.101 |
+| **Pro** | 2048 px | ~$0.134 |
+
+**Best value:** Flash 1K + Real-ESRGAN Upscale — generates at 1K (~$0.067), then Real-ESRGAN 4× upscales to 2048×2048 on your GPU. Same final resolution as 2K at ~33% less cost.
+
+---
+
+## More Technical Details
+
+### Start Script Options
 
 | Flag | Description |
 |------|--------------|
@@ -175,9 +231,7 @@ r. **Make tweaks** using the "Modify" function in the generate tab, make targete
 
 Run `python setup.py --check` to verify your upscale setup.
 
----
-
-## SeedVR2 GGUF Manual Download
+### SeedVR2 GGUF Manual Download
 
 If the automatic GGUF download failed during installation, you can download it manually:
 
@@ -196,25 +250,7 @@ If the automatic GGUF download failed during installation, you can download it m
 
 **Why GGUF?** The quantized GGUF model requires less VRAM (~6 GB) compared to the default FP8 model (~12 GB), while maintaining quality. If you have 12+ GB VRAM, the default model works fine and doesn't require manual download.
 
----
-
-## Models & Costs
-
-> ⚠️ **Prices may be out of date.** Always verify at [ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing). You can override values in **⚙️ Settings → API Pricing**.
-
-> 💳 **All Gemini API charges are billed directly to your Google account** — including failed or poor-quality generations. Set a [budget alert](https://cloud.google.com/billing/docs/how-to/budgets) to avoid surprises.
-
-| Mode | Resolution | Cost per image |
-|------|-----------|---------------|
-| **Flash 1K** | 1024 px | ~$0.067 |
-| **Flash 2K** | 2048 px | ~$0.101 |
-| **Pro** | 2048 px | ~$0.134 |
-
-**Best value:** Flash 1K + Real-ESRGAN Upscale — generates at 1K (~$0.067), then Real-ESRGAN 4× upscales to 2048×2048 on your GPU. Same final resolution as 2K at ~33% less cost.
-
----
-
-## Building the EXE
+### Building the EXE
 
 The default build excludes PyTorch/Real-ESRGAN so it runs on any Windows machine.
 
@@ -229,9 +265,7 @@ Output: `dist\Livery-AI-Studio-v<VERSION>\` — zip this folder for distribution
 
 See `RELEASE_GUIDE.md` for the full publishing checklist.
 
----
-
-## Project Structure
+### Project Structure
 
 ```
 livery-ai-studio/
@@ -249,9 +283,7 @@ livery-ai-studio/
 └── start.bat / start.sh    # Launch scripts
 ```
 
----
-
-## Key Paths
+### Key Paths
 
 | What | Path |
 |------|------|
@@ -260,22 +292,7 @@ livery-ai-studio/
 | Data folder | `data\` (next to exe / repo root, configurable in Settings) |
 | Paint filename | `car_<customerID>.tga` |
 
----
-
-## Troubleshooting
-
-| Problem | Solution |
-|---------|----------|
-| App won't start | Use `start.bat`, not `python app.py`. Check terminal output for errors. |
-| API key error | Check Settings. Ensure billing is enabled at [console.cloud.google.com](https://console.cloud.google.com) → Billing. |
-| No image returned | Gemini may be at capacity — wait and retry, or switch models. |
-| Upscale tab shows warning | Run `start.bat --realesrgan` for Real-ESRGAN, `start.bat --seedvr` for SeedVR2. Both require an NVIDIA GPU. |
-| Poor quality | Use a more detailed prompt, a clean wireframe, and the Pro model. |
-| Result doesn't match the wireframe / panels look wrong | The AI has a mind of its own — results are not guaranteed. Try simplifying your prompt (fewer elements, plainer colours), regenerate a few times, or use Modify mode to nudge a promising result. Panel alignment is inherently approximate because Gemini is generating a 2D texture without true 3D awareness. |
-
----
-
-## Security & Privacy
+### Security & Privacy
 
 - API key stored locally in `config.json` (git-ignored, never leaves your machine)
 - All processing runs locally except Gemini API calls

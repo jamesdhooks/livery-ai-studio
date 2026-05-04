@@ -324,7 +324,7 @@ echo  + npm found: %npm_cmd%
 if not exist "%APP_DIR%frontend\node_modules" (
     echo  Installing frontend dependencies...
     cd /d "%APP_DIR%frontend"
-    call %npm_cmd% install
+    call "%npm_cmd%" install
     if !errorlevel! neq 0 (
         echo  [ERROR] npm install failed.
         pause
@@ -335,7 +335,7 @@ if not exist "%APP_DIR%frontend\node_modules" (
 
 echo  Building frontend...
 cd /d "%APP_DIR%frontend"
-call %npm_cmd% run build
+call "%npm_cmd%" run build
 if !errorlevel! neq 0 (
     echo  [ERROR] Frontend build failed.
     pause
