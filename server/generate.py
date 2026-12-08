@@ -47,9 +47,14 @@ import io
 # ─── Model selection ─────────────────────────────────────────────────────────
 # Use Gemini Pro for best quality (paid, ~$0.13/image at 2K)
 # Use Gemini Flash for cheaper/faster generation
-MODEL_PRO   = "gemini-3-pro-image-preview"
-MODEL_FAST  = "gemini-3.1-flash-image-preview"
+MODEL_PRO = "gemini-3-pro-image"
+MODEL_FAST = "gemini-3.1-flash-image"
+MODEL_PROMPT = "gemini-3.1-flash-lite"
 # ─────────────────────────────────────────────────────────────────────────────
+
+
+def create_gemini_client(api_key: str | None) -> genai.Client:
+    return genai.Client(api_key=api_key, http_options=types.HttpOptions(api_version="v1beta"))
 
 
 def load_image_as_bytes(path: str) -> bytes:
@@ -539,7 +544,7 @@ def generate_livery(
     """
 
     # Initialise client
-    client = genai.Client(api_key=api_key or os.environ.get("GEMINI_API_KEY"))
+    client = create_gemini_client(api_key or os.environ.get("GEMINI_API_KEY"))
 
     # Merge legacy single reference_path into reference_paths list
     if reference_paths is None:
@@ -807,7 +812,7 @@ def generate_spec_map(
     if not api_key:
         raise ValueError("No Gemini API key provided.")
 
-    client = genai.Client(api_key=api_key)
+    client = create_gemini_client(api_key)
 
     has_wireframe = bool(wireframe_path and Path(wireframe_path).exists())
     has_livery = bool(livery_path and Path(livery_path).exists())

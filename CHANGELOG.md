@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.9.9-beta] (2026-12-08)
+
+### Fixed
+
+- Replaced retired Gemini preview IDs with stable models for livery generation, sponsor placement, specular maps, and prompt enhancement.
+
 ## [0.9.8-beta] (2026-12-08)
 
 ### Added
@@ -187,6 +193,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 -->
 
+[0.9.9-beta]: https://github.com/jamesdhooks/livery-ai-studio/releases/tag/v0.9.9-beta
 [0.9.8-beta]: https://github.com/jamesdhooks/livery-ai-studio/releases/tag/v0.9.8-beta
 [0.9.7-beta]: https://github.com/jamesdhooks/livery-ai-studio/releases/tag/v0.9.7-beta
 [0.9.6-beta]: https://github.com/jamesdhooks/livery-ai-studio/releases/tag/v0.9.6-beta

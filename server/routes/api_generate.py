@@ -449,8 +449,9 @@ def enhance_prompt():
 
     try:
         from google import genai
+        from server.generate import MODEL_PROMPT, create_gemini_client
 
-        client = genai.Client(api_key=api_key)
+        client = create_gemini_client(api_key)
 
         mode_context = {
             "new":     "The user is describing a brand-new racing livery from scratch.",
@@ -475,7 +476,7 @@ Guidelines for the enhanced prompt:
             system_prompt += f"\n\nAdditional context provided by the user: {context}"
 
         response = client.models.generate_content(
-            model="gemini-3.1-flash-lite-preview",
+            model=MODEL_PROMPT,
             contents=prompt,
             config=genai.types.GenerateContentConfig(
                 system_instruction=system_prompt,
@@ -494,9 +495,8 @@ Guidelines for the enhanced prompt:
 @bp.route("/api/sponsors", methods=["POST"])
 def api_sponsors():
     """Place sponsor logos onto an existing livery using Gemini image generation."""
-    from server.generate import MODEL_PRO, MODEL_FAST
+    from server.generate import MODEL_PRO, MODEL_FAST, create_gemini_client
     from server.deploy import deploy_livery
-    from google import genai
     from google.genai import types
     from PIL import Image
 
@@ -584,7 +584,7 @@ TECHNICAL REQUIREMENTS:
 - Wheel arches and window areas must remain solid black (#000000)
 - Output the raw UV texture map ONLY — no background, no 3D render, no mockup frame"""
 
-        client   = genai.Client(api_key=api_key)
+        client   = create_gemini_client(api_key)
         contents: list = []
 
         # Wireframe (optional, always first)
