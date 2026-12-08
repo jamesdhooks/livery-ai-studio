@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.9.8-beta] (2026-12-08)
+
+### Added
+
+- Lamborghini Temerario GT3 support, including a bundled wireframe, diffuse texture, and base TGA from the iRacing template.
+
+### Fixed
+
+- Template import now recognizes the `Wireframe` layer and excludes the export guide group from the diffuse on templates with a separate paintable area.
+
 ## [0.9.7-beta] — 2026-04-14
 
 ### Added
@@ -177,6 +187,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 -->
 
+[0.9.8-beta]: https://github.com/jamesdhooks/livery-ai-studio/releases/tag/v0.9.8-beta
 [0.9.7-beta]: https://github.com/jamesdhooks/livery-ai-studio/releases/tag/v0.9.7-beta
 [0.9.6-beta]: https://github.com/jamesdhooks/livery-ai-studio/releases/tag/v0.9.6-beta
 [0.9.5-beta]: https://github.com/jamesdhooks/livery-ai-studio/releases/tag/v0.9.5-beta

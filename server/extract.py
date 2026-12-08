@@ -255,7 +255,12 @@ def extract_from_zip(
 
         # ── Diffuse ──────────────────────────────────────────────────────────
         log(f"  Compositing diffuse…")
-        diffuse_img = _psd_to_pil(psd)
+        paint_group = _find_layer(psd, "paintable area")
+        guide_group = _find_layer(psd, "turn off before exporting tga")
+        if paint_group is not None and paint_group.is_group() and guide_group is not None:
+            diffuse_img = _psd_to_pil(paint_group)
+        else:
+            diffuse_img = _psd_to_pil(psd)
         if diffuse_img.mode == "RGBA":
             bg = Image.new("RGB", diffuse_img.size, (255, 255, 255))
             bg.paste(diffuse_img, mask=diffuse_img.split()[3])
@@ -268,9 +273,11 @@ def extract_from_zip(
         log(f"  Extracting wireframe layer…")
         wire_layer = _find_layer(psd, "wire")
         if wire_layer is None:
+            wire_layer = _find_layer(psd, "wireframe")
+        if wire_layer is None:
             return [{
                 "ok": False,
-                "error": f"No 'Wire' layer found in {psd_name}",
+                "error": f"No 'Wire' or 'Wireframe' layer found in {psd_name}",
                 "display_name": psd_display_name,
             }]
 
