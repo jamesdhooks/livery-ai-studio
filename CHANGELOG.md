@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.9.10-beta] (2026-12-14)
+
+### Added
+
+- Caterham 420R support with its bundled wireframe, diffuse, and base TGA.
+
 ## [0.9.9-beta] (2026-12-08)
 
 ### Fixed
@@ -193,6 +199,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 -->
 
+[0.9.10-beta]: https://github.com/jamesdhooks/livery-ai-studio/releases/tag/v0.9.10-beta
 [0.9.9-beta]: https://github.com/jamesdhooks/livery-ai-studio/releases/tag/v0.9.9-beta
 [0.9.8-beta]: https://github.com/jamesdhooks/livery-ai-studio/releases/tag/v0.9.8-beta
 [0.9.7-beta]: https://github.com/jamesdhooks/livery-ai-studio/releases/tag/v0.9.7-beta

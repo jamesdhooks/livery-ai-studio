@@ -257,6 +257,8 @@ def extract_from_zip(
         log(f"  Compositing diffuse…")
         paint_group = _find_layer(psd, "paintable area")
         guide_group = _find_layer(psd, "turn off before exporting tga")
+        if guide_group is None:
+            guide_group = _find_layer(psd, "car mandatory")
         if paint_group is not None and paint_group.is_group() and guide_group is not None:
             diffuse_img = _psd_to_pil(paint_group)
         else:
