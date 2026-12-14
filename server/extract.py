@@ -259,7 +259,14 @@ def extract_from_zip(
         guide_group = _find_layer(psd, "turn off before exporting tga")
         if guide_group is None:
             guide_group = _find_layer(psd, "car mandatory")
-        if paint_group is not None and paint_group.is_group() and guide_group is not None:
+        if zip_path.name.lower() == "218_template_cater420r.zip":
+            for layer in paint_group:
+                if layer.name in ("Car_decal", "Color Change Logos"):
+                    layer.visible = False
+            for layer in guide_group:
+                layer.visible = layer.name == "Mask"
+            diffuse_img = psd.composite(force=True)
+        elif paint_group is not None and paint_group.is_group() and guide_group is not None:
             diffuse_img = _psd_to_pil(paint_group)
         else:
             diffuse_img = _psd_to_pil(psd)

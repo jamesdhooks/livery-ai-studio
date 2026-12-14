@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.9.11-beta] (2026-12-14)
+
+### Fixed
+
+- Caterham 420R diffuse now includes the mask and excludes sponsor decals and number boards.
+
 ## [0.9.10-beta] (2026-12-14)
 
 ### Added
@@ -199,6 +205,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 -->
 
+[0.9.11-beta]: https://github.com/jamesdhooks/livery-ai-studio/releases/tag/v0.9.11-beta
 [0.9.10-beta]: https://github.com/jamesdhooks/livery-ai-studio/releases/tag/v0.9.10-beta
 [0.9.9-beta]: https://github.com/jamesdhooks/livery-ai-studio/releases/tag/v0.9.9-beta
 [0.9.8-beta]: https://github.com/jamesdhooks/livery-ai-studio/releases/tag/v0.9.8-beta
